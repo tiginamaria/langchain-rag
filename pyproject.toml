@@ -1,0 +1,34 @@
+[project]
+name = "rag"
+version = "0.1.0"
+description = "RAG assistant for LangChain questions over the FreshStack corpus"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "chromadb>=1.5.9",
+    "datasets>=3.0",
+    "llama-index-core>=0.14.26",
+    "llama-index-embeddings-openai>=0.8.0",
+    "llama-index-llms-openai>=0.9.1",
+    "llama-index-retrievers-bm25>=0.9.0",
+    "llama-index-vector-stores-chroma>=0.7.0",
+    "openai>=1.60",
+    "pydantic>=2.0",
+    "python-dotenv>=1.0",
+    "tqdm>=4.0",
+]
+
+[project.scripts]
+rag-index = "rag.index:main"
+rag-chat = "rag.cli:main"
+rag-eval = "rag.evaluate:main"
+
+[dependency-groups]
+dev = ["pytest>=8.0"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/rag"]
